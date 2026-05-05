@@ -1,0 +1,25 @@
+{
+    "C_Cpp.errorSquiggles": "disabled",
+    "files.associations": {
+        "*.ejs": "html",
+        "vector": "cpp",
+        "iostream": "cpp",
+        "algorithm": "cpp",
+        "string": "cpp",
+        "unordered_map": "cpp",
+        "map": "cpp",
+        "queue": "cpp",
+        "stack": "cpp",
+        "set": "cpp",
+        "bitset": "cpp",
+        "__bit_reference": "cpp",
+        "__hash_table": "cpp",
+        "__split_buffer": "cpp",
+        "__tree": "cpp",
+        "array": "cpp",
+        "deque": "cpp",
+        "initializer_list": "cpp",
+        "string_view": "cpp",
+        "unordered_set": "cpp"
+    }
+}
