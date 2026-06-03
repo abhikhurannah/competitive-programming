@@ -1,5 +1,10 @@
 {
     "C_Cpp.errorSquiggles": "disabled",
+    "cph.general.defaultOnlineJudge": false,
+    "cph.general.timeOut": 5000,
+    "cph.language.cpp.Command": "g++",
+    "cph.language.cpp.Args": "-std=c++17 -O2 -Wall",
+    "cph.language.cpp.OutputArg": "-o",
     "files.associations": {
         "*.ejs": "html",
         "vector": "cpp",

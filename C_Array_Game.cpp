@@ -121,60 +121,46 @@ void solve() {
     ll k;
     cin >> n >> k;
     vll a(n);
-    ll min_elem = LLONG_MAX;
+    ll mini = LLINF;
+    
     rep(i, 0, n-1){
         cin >> a[i];
-        min_elem = min(min_elem, (ll)a[i]);
+        mini = min(mini, a[i]);
     }
-    
     
     if (k >= 3) {
         cout << 0 << "\n";
         return;
     }
     
-    // Calculate all pairwise differences
-    vector<ll> diff;
-    ll min_diff = LLONG_MAX;
+    sort(all(a));
     
-    for (int i = 0; i < n-1; i++) {
-        for (int j = i + 1; j < n; j++) {
-            ll x = llabs(a[i] - a[j]);
-            diff.pb(x);
-            min_diff = min(min_diff, x);
-        }
+    for(int i = 1; i < n; i++){
+        mini = min(mini, a[i] - a[i-1]);
     }
     
-    min_elem = min(min_elem, min_diff);
-    
-    if (k == 1) {
-        cout << min_elem << "\n";
+    if(k == 1){
+        cout << mini << "\n";
         return;
     }
     
-    // k == 2 case
-    sort(diff.begin(), diff.end());
-    ll ans = LLONG_MAX;
-    
-    // For each element a[i], find the nearest value in diff
-    for (int i = 0; i < n; i++) {
-        auto it = lower_bound(diff.begin(), diff.end(), a[i]);
-        if (it != diff.end()) {
-            ans = min(ans, llabs(*it - a[i]));
-        }
-        if (it != diff.begin()) {
-            --it;
-            ans = min(ans, llabs(*it - a[i]));
+    for(int i = 0; i < n; i++) {
+        for(int j = i + 1; j < n; j++) {
+            ll d = a[j] - a[i]; 
+            
+            auto it = lower_bound(a.begin(), a.end(), d);
+            
+            if (it != a.end()) {
+                mini = min(mini, abs(*it - d));
+            }
+            if (it != a.begin()) {
+                mini = min(mini, abs(*prev(it) - d));
+            }
         }
     }
     
-    // Also consider the minimum element and minimum difference
-    ans = min(diff[0], min_elem);
-    
-    
-    cout << ans << "\n";
+    cout << mini << "\n";
 }
-
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);

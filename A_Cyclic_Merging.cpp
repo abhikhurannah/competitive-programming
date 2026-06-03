@@ -120,16 +120,19 @@ void solve() {
     ll n;
     cin >> n;
     vll a(n);
-    ll mini = 1e9;
+    ll maxi_idx = 0;
     ll sum = 0;
     for (ll i = 0; i < n; ++i){
         cin >> a[i];
-        mini = min(mini, a[i]);
-        sum += a[i];
+        if (a[i] > a[maxi_idx]) maxi_idx = i;
     }
-    ll ans = sum - mini;
-    cout << ans << endl;
-
+    // rotate such that the maximum element is at the end
+    rotate(a.begin(), a.begin()+ maxi_idx + 1, a.end());
+    ll cost = 0;
+    for (ll i = 0; i < n - 1; ++i){
+        cost += max(a[i], a[i + 1]);
+    }
+    cout << cost << endl;
 }
 
 int main() {

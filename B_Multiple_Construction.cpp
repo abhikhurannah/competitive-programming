@@ -119,10 +119,16 @@ void print(const pair<T1, T2>& p) {
 void solve() {
     ll n;
     cin >> n;
-    for(int i=0;i<2*n;i++){
-        cout<<i%n + 1 << " ";
+    int cnt = n;
+    for(int i=0;i<n;i++){
+        cout<< cnt-- <<" ";
     }
-    cout << endl;
+    cout<<n<<" ";
+    cnt = 1;
+    for(int i=0;i<n-1;i++){
+        cout<< cnt++ <<" ";
+    }
+    cout<<endl;
 }
 
 int main() {

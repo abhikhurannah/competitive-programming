@@ -117,9 +117,43 @@ void print(const pair<T1, T2>& p) {
 #define fast_io           ios::sync_with_stdio(false); cin.tie(nullptr)
 
 void solve() {
-    
-}
+    ll n, k;
+    cin >> n >> k;
 
+    multiset<ll> st;
+    for (int i = 0; i < n; i++) {
+        ll x;
+        cin >> x;
+        st.insert(x);
+    }
+
+    vll a;
+    ll ans = 0;
+    ll s = 0;
+
+    for (int i = 0; i < n; i++) {
+        ll need = k - (s % k);
+
+        if (*st.rbegin() >= need) {
+            auto it = prev(st.end());   // largest element
+            ll x = *it;
+            st.erase(it);
+            ans += x;
+            a.push_back(x);
+            s += x;
+        } else {
+            auto it = st.begin();       // smallest element
+            ll x = *it;
+            st.erase(it);
+            a.push_back(x);
+            s += x;
+        }
+    }
+
+    cout << ans << endl;
+    for (auto it : a) cout << it << " ";
+    cout << endl;
+}
 int main() {
     fast_io;
     int tc = 1;
